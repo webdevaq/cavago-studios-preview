@@ -103,7 +103,7 @@
         .to('.hero .line > span', { y: 0, yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.45)
         .to('.hero .reveal-fade', { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'power3.out' }, 0.85);
     };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(intro);
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 900))]).then(intro);
 
     // Hero leaves with depth: image drifts slower than the page, copy a touch faster
     const heroOut = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
@@ -117,13 +117,13 @@
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: '.manifesto', start: 'top top', end: '+=160%', pin: '.manifesto-stage', scrub: 0.8, anticipatePin: 1 }
     });
-    m.from('.m-img-1', { scale: 1.15, duration: 1 }, 0)
-     .to({}, { duration: 0.2 })
-     .to('.m-line-1 span', { yPercent: -60, opacity: 0, stagger: 0.06, duration: 0.3, ease: 'power2.inOut' }, 0.45)
-     .to('.m-img-2', { clipPath: `inset(0% 0% 0% 0% round ${R})`, duration: 0.45, ease: 'power2.inOut' }, 0.5)
-     .from('.m-img-2', { scale: 1.12, duration: 0.6 }, 0.5)
-     .to('.m-line-2 span', { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.3, ease: 'power2.out' }, 0.7)
-     .to({}, { duration: 0.25 });
+    // hold line 1 -> line 1 leaves fully -> image wipes -> line 2 arrives -> hold
+    m.from('.m-img-1', { scale: 1.15, duration: 1.2 }, 0)
+     .to('.m-line-1 span', { yPercent: -50, opacity: 0, stagger: 0.05, duration: 0.2, ease: 'power2.inOut' }, 0.28)
+     .to('.m-img-2', { clipPath: `inset(0% 0% 0% 0% round ${R})`, duration: 0.42, ease: 'power2.inOut' }, 0.42)
+     .from('.m-img-2', { scale: 1.12, duration: 0.6 }, 0.42)
+     .to('.m-line-2 span', { yPercent: 0, opacity: 1, stagger: 0.07, duration: 0.26, ease: 'power2.out' }, 0.7)
+     .to({}, { duration: 0.3 }, 0.92);
 
     // 3. Signature: the cinematic aperture. Each framed image opens from a
     //    widescreen letterbox to its full frame as it enters, while the
