@@ -98,8 +98,8 @@
       gsap.set('.hero .line > span', { yPercent: 105, y: 0 });
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
       tl.to('.site-header', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.3)
-        .to('.hero-media-inner', { clipPath: `inset(0% 0% 0% 0% round ${R})`, duration: 1.6, ease: 'expo.inOut' }, 0)
-        .from('.hero-media img', { scale: 1.18, duration: 2.2, ease: 'expo.out' }, 0.2)
+        .to('.hero-bg', { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.8, ease: 'expo.inOut' }, 0)
+        .from('.hero-bg img', { scale: 1.2, duration: 2.6, ease: 'expo.out' }, 0)
         .to('.hero .line > span', { y: 0, yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.45)
         .to('.hero .reveal-fade', { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'power3.out' }, 0.85);
     };
@@ -107,8 +107,8 @@
 
     // Hero leaves with depth: image drifts slower than the page, copy a touch faster
     const heroOut = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.to('.hero-media img', { yPercent: 8, ease: 'none', scrollTrigger: heroOut });
-    gsap.to('.hero-copy', { y: -60, opacity: 0.35, ease: 'none', scrollTrigger: { ...heroOut, start: 'top+=10% top' } });
+    gsap.to('.hero-bg', { yPercent: 18, ease: 'none', scrollTrigger: heroOut });
+    gsap.to('.hero-copy', { y: -80, opacity: 0.2, ease: 'none', scrollTrigger: { ...heroOut, start: 'top+=8% top' } });
 
     // 2. Signature scene: inspiration -> story (pinned, scrubbed)
     gsap.set('.m-line-2 span', { yPercent: 60, opacity: 0 });
@@ -143,6 +143,20 @@
           { yPercent: drift, ease: 'none',
             scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
+      // full-bleed breaks: the aperture opens out to the full screen
+      const ib = desktop ? 10 : 6, is = desktop ? 6 : 4;
+      $$('.bleed').forEach((sec) => {
+        const media = $('.bleed-media', sec);
+        gsap.fromTo(media,
+          { clipPath: `inset(${ib}% ${is}% ${ib}% ${is}% round ${R})` },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+            scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 15%', scrub: 0.6 } });
+        gsap.fromTo($('img', media), { yPercent: -8, scale: 1.18 }, {
+          yPercent: 8, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+        gsap.fromTo($('.bleed-copy', sec), { y: desktop ? 60 : 30 }, {
+          y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top 10%', scrub: true } });
+      });
+
       // the large pull quote eases in against the scroll, barely
       gsap.fromTo('.pull', { y: desktop ? 40 : 16 }, {
         y: 0, ease: 'none', scrollTrigger: { trigger: '.pull', start: 'top bottom', end: 'center 55%', scrub: true }

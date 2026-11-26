@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/img/hero.webp">
+  <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-sm.webp 1280w, assets/img/hero.webp 2560w" imagesizes="100vw">
   <link rel="stylesheet" href="css/styles.css">
   <script>
     document.documentElement.classList.add('js');
@@ -57,6 +57,10 @@
 
     <!-- ============ 01 HERO ============ -->
     <section class="hero" data-theme="dark" aria-labelledby="hero-title">
+      <figure class="hero-bg" aria-hidden="true">
+        <img src="assets/img/hero.webp" srcset="assets/img/hero-sm.webp 1280w, assets/img/hero.webp 2560w" sizes="100vw" alt="" width="2560" height="1440" fetchpriority="high">
+      </figure>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1 id="hero-title" class="display">
           <span class="line"><span>The world is full of stories.</span></span>
@@ -68,11 +72,6 @@
           <a class="btn btn-ghost" href="#contact" data-track="hero-cta">Partner with us</a>
         </div>
       </div>
-      <figure class="hero-media">
-        <div class="hero-media-inner">
-          <img src="assets/img/hero.webp" alt="A horse silhouetted on a grassy rise at sunset, a vintage film camera on a tripod beside it" width="1484" height="2430" fetchpriority="high">
-        </div>
-      </figure>
     </section>
 
     <!-- ============ MANIFESTO (pinned) ============ -->
@@ -83,8 +82,8 @@
           <p class="m-line m-line-2"><span>Humanity is our</span> <span>story.</span></p>
         </div>
         <div class="manifesto-media" aria-hidden="true">
-          <img class="m-img m-img-1" src="assets/img/horse-portrait.webp" alt="" loading="lazy">
-          <img class="m-img m-img-2" src="assets/img/humanity.webp" alt="" loading="lazy">
+          <img class="m-img m-img-1" src="assets/img/manifesto-horse.webp" alt="" loading="lazy">
+          <img class="m-img m-img-2" src="assets/img/manifesto-human.webp" alt="" loading="lazy">
         </div>
       </div>
     </section>
@@ -126,7 +125,7 @@
       <div class="wrap flagships">
         <article class="flagship" data-project="born-of-arabia">
           <button class="flagship-media" data-open="born-of-arabia" aria-label="Open Born of Arabia">
-            <img src="assets/img/born-of-arabia.webp" alt="A horse in silhouette against a hazy golden sky" loading="lazy" width="1240" height="1240">
+            <img src="assets/img/born-of-arabia.webp" alt="A man in traditional dress standing with a white Arabian horse in a shaded doorway" loading="lazy" width="1600" height="1162">
           </button>
           <div class="flagship-body">
             <p class="meta"><span class="status">Concept</span><span>Cultural documentary</span></p>
@@ -143,7 +142,7 @@
 
         <article class="flagship flip" data-project="black-stallion">
           <button class="flagship-media" data-open="black-stallion" aria-label="Open Retracing the Black Stallion">
-            <img src="assets/img/black-stallion.webp" alt="A rider on a black horse galloping across a wide sandy plain" loading="lazy" width="1500" height="1098">
+            <img src="assets/img/black-stallion.webp" alt="A rider on a dark horse walking through the surf on a sunlit beach" loading="lazy" width="1600" height="1068">
           </button>
           <div class="flagship-body">
             <p class="meta"><span class="status">In development</span><span>Three-part travel docuseries</span></p>
@@ -159,7 +158,7 @@
 
         <article class="flagship" data-project="horsing-around">
           <button class="flagship-media" data-open="horsing-around" aria-label="Open Horsing Around with Cavago">
-            <img src="assets/img/horsing-around.webp" alt="A cowboy thrown mid-air from a bucking horse, dirt flying" loading="lazy" width="1016" height="802">
+            <img src="assets/img/horsing-around.webp" alt="A rider on a bucking horse in a dusty rodeo arena" loading="lazy" width="1600" height="1066">
           </button>
           <div class="flagship-body">
             <p class="meta"><span class="status">Concept</span><span>Unscripted adventure series</span></p>
@@ -191,11 +190,20 @@
     </section>
 
     <!-- ============ CAVAGO ADVANTAGE ============ -->
-    <section class="advantage section" id="advantage" data-theme="dark" aria-labelledby="adv-title">
+    <section class="bleed" data-theme="dark" aria-labelledby="adv-title">
+      <figure class="bleed-media" aria-hidden="true">
+        <img src="assets/img/break-mongolia.webp" srcset="assets/img/break-mongolia-sm.webp 1280w, assets/img/break-mongolia.webp 2560w" sizes="100vw" alt="" loading="lazy" width="2560" height="1600">
+      </figure>
+      <div class="bleed-copy wrap">
+        <h2 id="adv-title" class="display-2">Beyond the screen.<br>Into the saddle.</h2>
+      </div>
+    </section>
+
+    <section class="advantage section" id="advantage" data-theme="dark" aria-label="The Cavago advantage">
       <div class="wrap grid-2">
-        <h2 id="adv-title" class="h2">Beyond the screen.<br>Into the saddle.</h2>
+        <div></div>
         <div class="prose">
-          <p>Cavago Studios is part of Cavago, a global technology platform connecting people with the extraordinary world of horses. Through our growing international network of equestrian destinations, professionals and communities, we have access to authentic stories, remarkable personalities and experiences that exist far beyond the screen.</p>
+          <p class="lede-lg">Cavago Studios is part of Cavago, a global technology platform connecting people with the extraordinary world of horses. Through our growing international network of equestrian destinations, professionals and communities, we have access to authentic stories, remarkable personalities and experiences that exist far beyond the screen.</p>
         </div>
       </div>
       <div class="wrap">
@@ -291,11 +299,20 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
+    <section class="bleed bleed-end" data-theme="dark" aria-labelledby="closing-title">
+      <figure class="bleed-media" aria-hidden="true">
+        <img src="assets/img/break-desert.webp" srcset="assets/img/break-desert-sm.webp 1280w, assets/img/break-desert.webp 2560w" sizes="100vw" alt="" loading="lazy" width="2560" height="1707">
+      </figure>
+      <div class="bleed-copy wrap">
+        <h2 id="closing-title" class="display-2">The next great story is waiting to be told.</h2>
+        <p class="pull-sm">Perhaps it’s yours.</p>
+      </div>
+    </section>
+
     <section class="contact section" id="contact" data-theme="dark" aria-labelledby="contact-title">
       <div class="wrap grid-2">
         <div>
-          <h2 id="contact-title" class="display-2">The next great story is waiting to be told.</h2>
-          <p class="pull-sm">Perhaps it’s yours.</p>
+          <h2 id="contact-title" class="h2">Connect with Cavago Studios.</h2>
           <p class="muted">Strategic and financing enquiries are routed to a private inbox.</p>
         </div>
         <form class="enquiry" novalidate>
